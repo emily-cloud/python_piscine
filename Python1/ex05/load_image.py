@@ -2,6 +2,7 @@
 import os
 from PIL import Image
 import numpy as np
+import matplotlib.pyplot as plt 
 
 
 def ft_load(path: str) -> np.ndarray:
@@ -19,6 +20,11 @@ def ft_load(path: str) -> np.ndarray:
                 raise TypeError("The file is not a valid JPEG image.")
             pixels = np.array(img.convert("RGB"))
         print(f"The shape of image is: { pixels.shape }")
+        print(pixels)
+        plt.imshow(pixels)
+        plt.axis('off')
+        plt.title("Figure VIII.1: Original",y =-0.1)
+        plt.show()
         return pixels
     except Exception as e:
         print(f"Error: {e}")
